@@ -7,7 +7,6 @@ fun main() {
 
 private fun part1(): String = doPart(sortDescending = true)
 
-
 private fun part2(): String = doPart(sortDescending = false)
 
 private fun doPart(sortDescending: Boolean): String {
