@@ -70,7 +70,7 @@ private fun finePossibleTopRightCorners(trees: List<Position>, x: Int, y: Int): 
 
 
 private fun finePossibleTopRightCorners2(trees: List<Position>, x: Int, y: Int): List<Position> {
-    return trees.filter { it.y >= y && it.x > x && !(it.x == x && it.y == y) }
+    return trees.filter { it.y >= y && it.x > x }
 }
 
 private fun loadMap(): Map {
