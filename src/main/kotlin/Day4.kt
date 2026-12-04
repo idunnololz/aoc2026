@@ -3,6 +3,7 @@ import utils.readFile
 fun main() {
     println("part1: ${part1()}")
     println("part2: ${part2()}")
+    println("part2 golf: ${part2golf()}")
 }
 
 private fun part1(): String =
@@ -17,6 +18,22 @@ private fun part2(): String =
         .joinToString(separator = "")
         .let { line ->
             calculateShortestPossibleSegmentationLength(line)
+        }
+        .toString()
+
+private fun part2golf(): String =
+    readFile("day4.txt")
+        .lines()
+        .joinToString(separator = "")
+        .let { b ->
+            (1..b.length)
+                .firstNotNullOf {
+                    it.takeIf { sl ->
+                        (0 until sl)
+                            .map { (it until b.length step sl).map { b[it] } }
+                            .all { it.distinct().filter { it != '?' }.size <= 1 }
+                    }
+                }
         }
         .toString()
 
