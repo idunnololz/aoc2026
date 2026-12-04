@@ -27,12 +27,10 @@ private fun part2golf(): String =
         .joinToString(separator = "")
         .let { b ->
             (1..b.length)
-                .firstNotNullOf {
-                    it.takeIf { sl ->
-                        (0 until sl)
-                            .map { (it until b.length step sl).map { b[it] } }
-                            .all { it.distinct().filter { it != '?' }.size <= 1 }
-                    }
+                .first { sl ->
+                    (0 until sl)
+                        .map { (it until b.length step sl).map { b[it] } }
+                        .all { it.distinct().filter { it != '?' }.size <= 1 }
                 }
         }
         .toString()
