@@ -8,7 +8,7 @@ fun main() {
 private fun part1(): String =
     readFile("day4.txt")
         .lines()
-        .sumOf { line -> calculateShortedPossibleSegmentationLength(line) }
+        .sumOf { line -> calculateShortestPossibleSegmentationLength(line) }
         .toString()
 
 private fun part2(): String =
@@ -16,9 +16,41 @@ private fun part2(): String =
         .lines()
         .joinToString(separator = "")
         .let { line ->
-            calculateShortedPossibleSegmentationLength(line)
+            calculateShortestPossibleSegmentationLength(line)
         }
         .toString()
+
+/**
+ * @return true if segmentation length is valid
+ */
+private fun checkIfSegmentLengthIsValid(barcode: String, segmentLength: Int): Boolean {
+    val chunks = barcode.chunked(segmentLength)
+    for (i in 0 until segmentLength) {
+        var charToMatch = '?'
+        for (chunk in chunks) {
+            val c = chunk.getOrNull(i) ?: continue
+            if (c == charToMatch) continue
+            if (c == '?') continue
+
+            if (charToMatch == '?') {
+                charToMatch = c
+            } else {
+                return false
+            }
+        }
+    }
+
+    return true
+}
+
+private fun calculateShortestPossibleSegmentationLength(barcode: String): Int {
+    for (segmentLength in 1..barcode.length) {
+        if (checkIfSegmentLengthIsValid(barcode, segmentLength)) {
+            return segmentLength
+        }
+    }
+    return barcode.length
+}
 
 /**
  * [updatePattern] and [generateAllPossibleSegmentationsIntermediate] were my solutions to part1
@@ -89,36 +121,4 @@ private fun generateAllPossibleSegmentationsIntermediate(
         nextChar = nextChar,
         segmentLength = segmentLength,
     )
-}
-
-/**
- * @return true if segmentation length is valid
- */
-private fun checkIfSegmentLengthIsValid(barcode: String, segmentLength: Int): Boolean {
-    val chunks = barcode.chunked(segmentLength)
-    for (i in 0 until segmentLength) {
-        var charToMatch = '?'
-        for (chunk in chunks) {
-            val c = chunk.getOrNull(i) ?: continue
-            if (c == charToMatch) continue
-            if (c == '?') continue
-
-            if (charToMatch == '?') {
-                charToMatch = c
-            } else {
-                return false
-            }
-        }
-    }
-
-    return true
-}
-
-private fun calculateShortedPossibleSegmentationLength(barcode: String): Int {
-    for (segmentLength in 1..barcode.length) {
-        if (checkIfSegmentLengthIsValid(barcode, segmentLength)) {
-            return segmentLength
-        }
-    }
-    return barcode.length
 }
