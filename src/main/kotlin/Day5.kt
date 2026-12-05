@@ -28,53 +28,21 @@ private fun part2(): String =
  * B => current value
  */
 private fun part2Golf(): String =
-    readFile("day5.txt")
-        .filter { it != '[' && it != ']' && it != '-' }
-        .split(" ")
-        .map {
-            when (it[0]) {
-                'o' -> 0x100
-                'b' -> 0x200
-                '/' -> 0x300 + (it[1] - '0')
-                '*' -> 0x400 + (it[1] - '0')
-                else ->
-                    if (it.getOrNull(1) == '>') {
-                        0x500 + 0x10 * (it[0] - '0') + (it[2] - '0')
-                    } else {
-                        it[0] - '0'
-                    }
+    "" + generateSequence(setOf(0)) { t ->
+        t.flatMap { c ->
+            readFile("day5.txt")
+                .split(" ")
+                .mapNotNull { o ->
+                    when (o[1]) {
+                        'b' -> c / 10
+                        '/' -> c / (o[2] - '0')
+                        '*' -> c * (o[2] - '0')
+                        'o' -> c.toString(8).toInt()
+                        else -> if (o.length < 4) c * 10 + (o[1] - '0') else c.toString().replace(o[1], o[4]).toInt()
+                }.takeIf { it < 10000 }
             }
-        }
-        .let { ops ->
-            generateSequence(setOf(0)) { t ->
-                t.flatMap { s ->
-                    ops.map { o ->
-                        var c = s and 0xFFFF
-                        val d = c
-                        when (o and 0xF00 shr 8) {
-                            5 -> c = c.toString().replace('0' + (o shr 4 and 0xF), '0' + (o and 0xF)).toInt()
-                            2 -> c /= 10
-                            3 -> c /= (o and 0xF)
-                            0 -> c = c * 10 + (o and 0xF)
-                            4 -> c *= (o and 0xF)
-                            1 -> {
-                                var rm = c
-                                c = 0
-                                var m = 1
-                                while (rm != 0) {
-                                    c += rm % 8 * m
-                                    rm /= 8
-                                    m *= 10
-                                }
-                            }
-                        }
-                        if (c >= 10000) d else c
-                    }
-                }.toSet().takeIf { t != it }
-            }.last()
-        }
-        .sum()
-        .toString()
+        }.toSet().takeIf { t != it }
+    }.last().sum()
 
 data class FancyMicrowave(val possibleOperations: List<Operation>)
 
