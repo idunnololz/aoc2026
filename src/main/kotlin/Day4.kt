@@ -35,9 +35,6 @@ private fun part2golf(): String =
         }
         .toString()
 
-/**
- * @return true if segmentation length is valid
- */
 private fun checkIfSegmentLengthIsValid(barcode: String, segmentLength: Int): Boolean {
     val chunks = barcode.chunked(segmentLength)
     for (i in 0 until segmentLength) {
