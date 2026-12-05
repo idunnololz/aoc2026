@@ -28,20 +28,18 @@ private fun part2(): String =
  * B => current value
  */
 private fun part2Golf(): String =
-    "" + generateSequence(setOf(0)) { t ->
-        t.flatMap { c ->
-            readFile("day5.txt")
-                .split(" ")
-                .mapNotNull { o ->
-                    when (o[1]) {
-                        'b' -> c / 10
-                        '/' -> c / (o[2] - '0')
-                        '*' -> c * (o[2] - '0')
-                        'o' -> c.toString(8).toInt()
-                        else -> if (o.length < 4) c * 10 + (o[1] - '0') else c.toString().replace(o[1], o[4]).toInt()
-                }.takeIf { it < 10000 }
+    "" + generateSequence(setOf(0)) { s ->
+        s.flatMap { c ->
+            readFile("day5.txt").split(" ").map { o ->
+                when (o[1]) {
+                    'b' -> c / 10
+                    '/' -> c / (o[2] - '0')
+                    '*' -> c * (o[2] - '0')
+                    'o' -> c.toString(8).toInt()
+                    else -> if (o.length < 4) c * 10 + (o[1] - '0') else c.toString().replace(o[1], o[4]).toInt()
+                }
             }
-        }.toSet().takeIf { t != it }
+        }.filter { it < 1e4 }.toSet().takeIf { s != it }
     }.last().sum()
 
 data class FancyMicrowave(val possibleOperations: List<Operation>)
