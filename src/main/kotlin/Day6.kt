@@ -105,7 +105,6 @@ private fun createGridLayout(
         var curNode: Int? = loopStartLightId
         var direction = 0 // 0 = right, 1 = down, 2 = left, 3 = up
         while (curNode != null) {
-//            println("Laying oot ${curNode} pos: ${x}, ${y}")
             grid[x][y] = curNode
             idToCoords[curNode] = x to y
             laidOutIds.add(curNode)
@@ -163,10 +162,7 @@ private fun MutableMap<Int, MutableSet<Int>>.getCenter(): Int {
     }
 
     while (lightConnections.size > 1) {
-        println("deleting outer... ${lightConnections.size} left")
-        val old = lightConnections.size
         deleteOuter()
-        require(lightConnections.size != old)
     }
 
     return lightConnections.keys.first()
